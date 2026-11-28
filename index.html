@@ -921,134 +921,6 @@
       font-size: 14px;
     }
 
-    /* CHATBOX */
-    .chat-launcher {
-      position: fixed;
-      bottom: 22px;
-      right: 22px;
-      z-index: 500;
-      border: 0;
-      border-radius: 50px;
-      background: var(--dark);
-      color: white;
-      padding: 13px 18px;
-      box-shadow: 0 8px 25px rgba(89,67,77,.25);
-      font-weight: 700;
-    }
-
-    .chat-window {
-      display: none;
-      position: fixed;
-      z-index: 501;
-      bottom: 85px;
-      right: 22px;
-      width: min(350px, calc(100% - 30px));
-      height: 440px;
-      background: white;
-      border-radius: 18px;
-      box-shadow: 0 10px 40px rgba(50,30,40,.2);
-      overflow: hidden;
-      border: 1px solid var(--border);
-    }
-
-    .chat-window.show {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .chat-header {
-      background: var(--dark);
-      color: white;
-      padding: 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .chat-header small {
-      display: block;
-      font-size: 10px;
-      opacity: .8;
-    }
-
-    .chat-header button {
-      background: transparent;
-      color: white;
-      border: 0;
-      font-size: 20px;
-    }
-
-    .chat-messages {
-      flex: 1;
-      overflow-y: auto;
-      padding: 15px;
-      background: #FFFAFC;
-    }
-
-    .chat-message {
-      max-width: 88%;
-      padding: 10px 12px;
-      border-radius: 13px;
-      font-size: 12px;
-      margin-bottom: 10px;
-      white-space: pre-line;
-    }
-
-    .chat-message.bot {
-      background: #F7E6ED;
-      border-bottom-left-radius: 3px;
-    }
-
-    .chat-message.user {
-      background: var(--dark);
-      color: white;
-      margin-left: auto;
-      border-bottom-right-radius: 3px;
-    }
-
-    .chat-input-row {
-      display: flex;
-      padding: 10px;
-      gap: 7px;
-      border-top: 1px solid var(--border);
-    }
-
-    .chat-input-row input {
-      flex: 1;
-      min-width: 0;
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 10px 12px;
-      outline: none;
-      font-size: 12px;
-    }
-
-    .chat-input-row button {
-      border: 0;
-      background: var(--dark);
-      color: white;
-      border-radius: 50%;
-      width: 38px;
-      height: 38px;
-    }
-
-    .chat-quick {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-      padding: 0 12px 10px;
-      background: #FFFAFC;
-    }
-
-    .chat-quick button {
-      border: 1px solid var(--border);
-      background: white;
-      border-radius: 15px;
-      padding: 6px 9px;
-      font-size: 10px;
-      color: var(--dark);
-    }
-
     /* RESPONSIVE */
     @media (max-width: 850px) {
       nav {
@@ -1524,34 +1396,6 @@
   </div>
 </div>
 
-<!-- CHATBOX -->
-<button class="chat-launcher" onclick="toggleChat()">💬 Chat với Tiny Pea</button>
-
-<div class="chat-window" id="chatWindow">
-  <div class="chat-header">
-    <div>
-      <strong>🌷 Tiny Pea AI</strong>
-      <small>Trợ lý tư vấn thời trang</small>
-    </div>
-    <button onclick="toggleChat()">×</button>
-  </div>
-
-  <div class="chat-messages" id="chatMessages">
-    <div class="chat-message bot">Xin chào nàng! 💗 Mình là Tiny Pea AI. Bạn có thể hỏi về sản phẩm, phối đồ, size, cách đặt hàng hoặc bất cứ điều gì cần hỗ trợ nhé!</div>
-  </div>
-
-  <div class="chat-quick">
-    <button onclick="quickChat('Giá sản phẩm')">Giá sản phẩm</button>
-    <button onclick="quickChat('Còn hàng không?')">Còn hàng?</button>
-    <button onclick="quickChat('Cách đặt hàng')">Cách đặt hàng</button>
-  </div>
-
-  <div class="chat-input-row">
-    <input id="chatInput" type="text" placeholder="Hỏi Tiny Pea AI..." aria-label="Nhập câu hỏi cho Tiny Pea AI" onkeydown="if(event.key==='Enter')sendChat()">
-    <button onclick="sendChat()">➤</button>
-  </div>
-</div>
-
 <script>
   /* =========================
      1. DỮ LIỆU SẢN PHẨM
@@ -1677,8 +1521,6 @@
     Không đặt API key AI trong file HTML công khai.
   */
   const TINY_PEA_FORM_ENDPOINT = "https://formspree.io/f/REPLACE_WITH_FORM_ID";
-  const TINY_PEA_AI_ENDPOINT = "YOUR_SECURE_AI_BACKEND_URL";
-  const chatHistory = [];
 
   /* =========================
      2. BANNER TỰ ĐỘNG
@@ -1999,127 +1841,8 @@
   }
 
   /* =========================
-     7. CHATBOX TINY PEA
+     7. BIỂU MẪU LIÊN HỆ
   ========================= */
-
-  function toggleChat() {
-    document.getElementById("chatWindow").classList.toggle("show");
-  }
-
-  function addChatMessage(message, type) {
-    const box = document.getElementById("chatMessages");
-    const div = document.createElement("div");
-    div.className = "chat-message " + type;
-    div.textContent = message;
-    box.appendChild(div);
-    box.scrollTop = box.scrollHeight;
-  }
-
-  function quickChat(message) {
-    document.getElementById("chatInput").value = message;
-    sendChat();
-  }
-
-  // Phản hồi dự phòng khi chưa kết nối AI backend.
-  // Khi đã cài endpoint AI, chatbot sẽ gửi câu hỏi tới mô hình AI thực.
-  function getBotReply(message) {
-    const text = message.toLowerCase();
-
-    if (text.includes("giá") || text.includes("bao nhiêu") || text.includes("giá tiền")) {
-      return "Giá có thể khác nhau theo từng mẫu. Bạn gửi tên hoặc ảnh sản phẩm qua Facebook để Tiny Pea xác nhận giá chính xác nhé! 💗";
-    }
-    if (text.includes("còn hàng") || text.includes("tồn kho") || text.includes("còn không")) {
-      return "Tình trạng hàng thay đổi theo mẫu, size và màu sắc. Bạn gửi tên sản phẩm cùng size muốn chọn để shop kiểm tra nhé!";
-    }
-    if (text.includes("size") || text.includes("kích cỡ") || text.includes("cân nặng")) {
-      return "Bạn cho mình biết chiều cao, cân nặng và số đo nếu có nhé. Tiny Pea sẽ hỗ trợ bạn tham khảo size; shop sẽ xác nhận trước khi đặt hàng. 🌷";
-    }
-    if (text.includes("đặt hàng") || text.includes("mua hàng") || text.includes("đặt mua")) {
-      return "Bạn chọn sản phẩm, size và màu sắc rồi thêm vào giỏ hàng. Sau đó gửi yêu cầu qua Facebook để shop xác nhận giá và tình trạng hàng nhé!";
-    }
-    if (text.includes("giao hàng") || text.includes("ship") || text.includes("vận chuyển")) {
-      return "Phí và thời gian giao hàng phụ thuộc địa chỉ nhận. Bạn nhắn Tiny Pea để shop kiểm tra thông tin giao hàng cụ thể nhé!";
-    }
-    if (text.includes("đổi trả") || text.includes("đổi hàng") || text.includes("trả hàng")) {
-      return "Bạn vui lòng liên hệ shop để xác nhận chính sách đổi trả hiện hành và điều kiện áp dụng trước khi đặt hàng nhé.";
-    }
-    if (text.includes("chào") || text.includes("hello")) {
-      return "Xin chào nàng! 💗 Bạn muốn tìm hiểu sản phẩm, phối đồ, size hay cách đặt hàng hôm nay?";
-    }
-    if (text.includes("phối") || text.includes("mặc gì") || text.includes("đi học") || text.includes("đi chơi")) {
-      return "Tiny Pea gợi ý bạn chọn áo kiểu hoặc áo thun phối cùng chân váy/quần jean để có outfit trẻ trung, dễ ứng dụng. Bạn cho mình biết dịp mặc và phong cách yêu thích để gợi ý sát hơn nhé!";
-    }
-    if (text.includes("sản phẩm") || text.includes("mẫu") || text.includes("quần áo")) {
-      return "Tiny Pea có các mẫu áo, chân váy và set đồ nữ theo phong cách trẻ trung, năng động, dễ ứng dụng. Bạn xem mục Sản phẩm trên website hoặc gửi tên mẫu để shop tư vấn nhé!";
-    }
-    return "Mình đã nhận được câu hỏi của bạn 💗 Hiện chatbot chưa kết nối AI trực tuyến nên chưa thể xử lý câu hỏi này tự do. Bạn có thể nhắn Tiny Pea qua Facebook để được hỗ trợ trực tiếp.";
-  }
-
-  async function requestTinyPeaAI(message) {
-    if (!TINY_PEA_AI_ENDPOINT || TINY_PEA_AI_ENDPOINT === "YOUR_SECURE_AI_BACKEND_URL") {
-      return getBotReply(message);
-    }
-
-    const response = await fetch(TINY_PEA_AI_ENDPOINT, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        message,
-        history: chatHistory.slice(-10),
-        shop: {
-          name: "Tiny Pea",
-          style: "Thời trang nữ trẻ trung, năng động, dễ ứng dụng",
-          categories: ["Áo", "Chân váy", "Set đồ"],
-          ordering: "Khách đặt hàng và xác nhận giá/tồn kho qua Facebook hoặc Instagram",
-          facebook: facebookURL,
-          instagram: "https://www.instagram.com/tinypea.2303/",
-          products: products.map(({id, name, category, description}) => ({id, name, category, description}))
-        }
-      })
-    });
-
-    if (!response.ok) throw new Error("AI backend returned " + response.status);
-    const data = await response.json();
-    const reply = data.reply || data.answer || data.output_text;
-    if (!reply || typeof reply !== "string") throw new Error("AI response has no reply text");
-    return reply;
-  }
-
-  async function sendChat() {
-    const input = document.getElementById("chatInput");
-    const sendButton = document.querySelector(".chat-input-row button");
-    const message = input.value.trim();
-    if (!message) return;
-
-    addChatMessage(message, "user");
-    chatHistory.push({ role: "user", content: message });
-    input.value = "";
-    input.disabled = true;
-    sendButton.disabled = true;
-    sendButton.textContent = "…";
-
-    const loading = document.createElement("div");
-    loading.className = "chat-message bot";
-    loading.textContent = "Tiny Pea đang soạn câu trả lời…";
-    loading.id = "chatTyping";
-    document.getElementById("chatMessages").appendChild(loading);
-
-    try {
-      const reply = await requestTinyPeaAI(message);
-      loading.remove();
-      addChatMessage(reply, "bot");
-      chatHistory.push({ role: "assistant", content: reply });
-    } catch (error) {
-      loading.remove();
-      addChatMessage("Xin lỗi nàng, kết nối trợ lý AI đang gặp sự cố. Bạn thử lại sau hoặc nhắn Tiny Pea qua Facebook nhé 💌", "bot");
-      console.error("Tiny Pea AI error:", error);
-    } finally {
-      input.disabled = false;
-      sendButton.disabled = false;
-      sendButton.textContent = "➤";
-      input.focus();
-    }
-  }
 
   async function submitContactForm(event) {
     event.preventDefault();
@@ -2194,6 +1917,10 @@
     openProduct(productId);
   }
 </script>
+
+<!-- BOTPRESS TINY PEA AI -->
+<script src="https://cdn.botpress.cloud/webchat/v5.0/inject.js"></script>
+<script src="https://files.bpcontent.cloud/2026/11/28/02/20261128020435-6LH19MOA.js" defer></script>
 
 </body>
 </html>
