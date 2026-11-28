@@ -370,7 +370,7 @@ function getLatestMarketingOptIns_(leadsSheet) {
   const latest = {};
   for (let i = 1; i < rows.length; i++) {
     const email = clean(rows[i][3], 150).toLowerCase();
-    if (!email || !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) continue;
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) continue;
     latest[email] = clean(rows[i][20], 10) === "Có";
   }
   return Object.keys(latest).filter(email => latest[email]);
