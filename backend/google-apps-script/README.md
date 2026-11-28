@@ -12,7 +12,7 @@ Google service quotas and account policies apply. This is a small-project setup,
 1. Sign in to the Google account that will own Tiny Pea's customer data.
 2. Open https://script.google.com/ and create a new project named `Tiny Pea Automation`.
 3. Copy the contents of `Code.gs` in this folder into the Apps Script editor.
-4. In `CONFIG.SHOP_EMAIL`, replace `THAY_BANG_EMAIL_CUA_SHOP` with the shop's receiving email.
+4. In Apps Script, open **Project Settings > Script Properties** and add `SHOP_EMAIL` with the shop receiving email as its value. Keep this address out of the public GitHub repository.
 5. Save and run `setupTinyPea` once. Approve Google Sheets permissions. The script creates a spreadsheet with `Leads` and `BehaviorLog` tabs.
 6. Run `testEmailPermission` once and approve Gmail permissions. A test email should arrive in the account that owns the script.
 7. Deploy > New deployment > type **Web app**. Execute as **Me**. Who has access: **Anyone**. Deploy and copy the Web app URL ending in `/exec`.
