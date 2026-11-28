@@ -1263,50 +1263,26 @@
         <p class="contact-form-intro">Điền thông tin bên dưới để Tiny Pea có thể hỗ trợ bạn tốt hơn nhé 💗</p>
         <form id="tinyPeaContactForm" onsubmit="submitContactForm(event)">
           <div class="contact-form-grid">
-            <div class="contact-field">
-              <label for="contactFullName">Họ và tên *</label>
-              <input id="contactFullName" name="name" type="text" autocomplete="name" placeholder="Nhập họ và tên" required maxlength="100">
-            </div>
-            <div class="contact-field">
-              <label for="contactEmail">Địa chỉ email *</label>
-              <input id="contactEmail" name="email" type="email" autocomplete="email" placeholder="example@email.com" required maxlength="150">
-            </div>
+            <div class="contact-field"><label for="contactFullName">Họ và tên *</label><input id="contactFullName" name="name" type="text" autocomplete="name" placeholder="Nhập họ và tên" required maxlength="100"></div>
+            <div class="contact-field"><label for="contactEmail">Địa chỉ email *</label><input id="contactEmail" name="email" type="email" autocomplete="email" placeholder="example@email.com" required maxlength="150"></div>
             <div class="contact-field full">
               <label for="contactPhone">Số điện thoại *</label>
-              <div class="phone-input-group">
-                <span class="phone-prefix" aria-label="Mã quốc gia Việt Nam">🇻🇳 +84</span>
-                <input id="contactPhone" name="phone_domestic" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="0912345678" pattern="0[0-9]{9}" minlength="10" maxlength="10" required aria-describedby="contactPhoneHelp">
-              </div>
-              <input id="contactPhoneInternational" name="phone_international" type="hidden">
-              <small class="field-help" id="contactPhoneHelp">Nhập đủ 10 chữ số theo dạng 0xxxxxxxxx. Khi gửi, hệ thống chuyển thành +84 và bỏ số 0 đầu.</small>
+              <div class="phone-input-group"><span class="phone-prefix" aria-label="Mã quốc gia Việt Nam">🇻🇳 +84</span><input id="contactPhone" name="phone_domestic" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="0912345678" pattern="0[0-9]{9}" minlength="10" maxlength="10" required aria-describedby="contactPhoneHelp"></div>
+              <input id="contactPhoneInternational" name="phone_international" type="hidden"><small class="field-help" id="contactPhoneHelp">Nhập đủ 10 chữ số theo dạng 0xxxxxxxxx.</small>
             </div>
-            <div class="contact-field">
-              <label for="contactTopic">Bạn cần tư vấn về</label>
-              <select id="contactTopic" name="topic">
-                <option value="Tư vấn sản phẩm">Tư vấn sản phẩm</option>
-                <option value="Tư vấn size">Tư vấn size</option>
-                <option value="Giá và tình trạng hàng">Giá và tình trạng hàng</option>
-                <option value="Cách đặt hàng">Cách đặt hàng</option>
-                <option value="Phối đồ">Gợi ý phối đồ</option>
-                <option value="Khác">Nội dung khác</option>
-              </select>
-            </div>
-            <div class="contact-field">
-              <label for="contactProduct">Tên sản phẩm (nếu có)</label>
-              <input id="contactProduct" name="product" type="text" placeholder="Tên mẫu bạn quan tâm" maxlength="150">
-            </div>
-            <div class="contact-field full">
-              <label for="contactMessage">Lời nhắn của bạn</label>
-              <textarea id="contactMessage" name="message" placeholder="Bạn muốn Tiny Pea hỗ trợ điều gì?" maxlength="1000"></textarea>
-            </div>
+            <div class="contact-field"><label for="contactGender">Giới tính</label><select id="contactGender" name="gender"><option value="">Không muốn cung cấp</option><option value="Nữ">Nữ</option><option value="Nam - mua làm quà">Nam (mua làm quà)</option><option value="Khác">Khác</option></select></div>
+            <div class="contact-field"><label for="contactAge">Độ tuổi</label><input id="contactAge" name="age" type="number" min="13" max="100" placeholder="Nhập tuổi (không bắt buộc)"></div>
+            <div class="contact-field"><label for="contactBudget">Ngân sách mua sắm</label><select id="contactBudget" name="budget"><option value="">Chưa muốn cung cấp</option><option value="Phù hợp ngân sách Tiny Pea">Phù hợp với ngân sách sản phẩm Tiny Pea</option><option value="Cần tư vấn ngân sách">Cần tư vấn thêm</option></select></div>
+            <div class="contact-field"><label for="contactNeed">Nhu cầu mua sắm</label><select id="contactNeed" name="need"><option value="">Chưa xác định</option><option value="Đi học">Trang phục đi học</option><option value="Đi làm">Trang phục đi làm</option><option value="Đi chơi">Trang phục đi chơi</option><option value="Mua làm quà">Mua làm quà</option><option value="Khác">Nhu cầu khác</option></select></div>
+            <div class="contact-field"><label for="contactTopic">Bạn cần tư vấn về</label><select id="contactTopic" name="topic"><option value="Tư vấn sản phẩm">Tư vấn sản phẩm</option><option value="Tư vấn size">Tư vấn size</option><option value="Giá và tình trạng hàng">Giá và tình trạng hàng</option><option value="Cách đặt hàng">Cách đặt hàng</option><option value="Phối đồ">Gợi ý phối đồ</option><option value="Khác">Nội dung khác</option></select></div>
+            <div class="contact-field full"><label for="contactProduct">Tên sản phẩm (nếu có)</label><input id="contactProduct" name="product" type="text" placeholder="Tên mẫu bạn quan tâm" maxlength="150"></div>
+            <div class="contact-field full"><label for="contactMessage">Lời nhắn của bạn</label><textarea id="contactMessage" name="message" placeholder="Bạn muốn Tiny Pea hỗ trợ điều gì?" maxlength="1000"></textarea></div>
           </div>
-          <label class="contact-consent">
-            <input type="checkbox" name="consent" value="Đồng ý được liên hệ tư vấn" required>
-            <span>Mình đồng ý để Tiny Pea sử dụng thông tin trên nhằm liên hệ và tư vấn theo yêu cầu. *</span>
-          </label>
+          <label class="contact-consent"><input type="checkbox" name="consent" value="Đồng ý được liên hệ tư vấn" required><span>Mình đồng ý để Tiny Pea sử dụng thông tin trên nhằm phản hồi yêu cầu tư vấn. *</span></label>
+          <label class="contact-consent"><input type="checkbox" name="marketing_consent" value="true"><span>Mình đồng ý nhận email thông tin sản phẩm và ưu đãi từ Tiny Pea. (Không bắt buộc)</span></label>
           <button class="btn btn-primary contact-submit" id="contactSubmitButton" type="submit">Gửi thông tin</button>
           <div class="form-status" id="contactFormStatus" role="status" aria-live="polite"></div>
-          <p class="contact-privacy">Thông tin chỉ nên được sử dụng để phản hồi yêu cầu tư vấn của bạn.</p>
+          <p class="contact-privacy">Các thông tin không bắt buộc sẽ được để trống nếu bạn không muốn cung cấp. Tiny Pea chỉ gửi email tiếp thị khi bạn chủ động đồng ý.</p>
         </form>
       </div>
 
@@ -1520,7 +1496,7 @@
     - AI: đặt endpoint của backend/Cloudflare Worker ở đây.
     Không đặt API key AI trong file HTML công khai.
   */
-  const TINY_PEA_FORM_ENDPOINT = "https://formspree.io/f/REPLACE_WITH_FORM_ID";
+  const TINY_PEA_AUTOMATION_ENDPOINT = "PASTE_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE";
 
   /* =========================
      2. BANNER TỰ ĐỘNG
@@ -1850,45 +1826,37 @@
     const status = document.getElementById("contactFormStatus");
     const button = document.getElementById("contactSubmitButton");
     const phone = document.getElementById("contactPhone").value.trim();
-
-    if (!/^0\d{9}$/.test(phone)) {
-      status.textContent = "Vui lòng nhập số điện thoại Việt Nam đủ 10 chữ số, bắt đầu bằng 0.";
+    if (!/^0\\d{9}$/.test(phone)) {
+      status.textContent = "Vui lòng nhập số điện thoại đủ 10 chữ số, bắt đầu bằng 0.";
       document.getElementById("contactPhone").focus();
       return;
     }
-
-    document.getElementById("contactPhoneInternational").value = "+84" + phone.slice(1);
-
-    if (TINY_PEA_FORM_ENDPOINT.includes("REPLACE_WITH_FORM_ID")) {
-      status.textContent = "Biểu mẫu đã hoàn thiện giao diện. Cần kết nối Formspree để nhận thông tin gửi về cửa hàng.";
+    if (TINY_PEA_AUTOMATION_ENDPOINT.includes("PASTE_GOOGLE_APPS_SCRIPT")) {
+      status.textContent = "Website đang chờ kết nối Google Apps Script. Hãy làm theo README trong repository.";
       return;
     }
-
+    document.getElementById("contactPhoneInternational").value = "+84" + phone.slice(1);
+    const data = Object.fromEntries(new FormData(form).entries());
+    data.marketing_consent = form.querySelector('[name="marketing_consent"]').checked ? "true" : "false";
     button.disabled = true;
     button.textContent = "Đang gửi…";
     status.textContent = "";
-
     try {
-      const response = await fetch(TINY_PEA_FORM_ENDPOINT, {
-        method: "POST",
-        body: new FormData(form),
-        headers: { "Accept": "application/json" }
+      await fetch(TINY_PEA_AUTOMATION_ENDPOINT, {
+        method: "POST", mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(data)
       });
-      if (!response.ok) throw new Error("Form endpoint returned " + response.status);
       form.reset();
-      status.textContent = "Tiny Pea đã nhận được thông tin của bạn. Chúng mình sẽ liên hệ sớm nhé! 💗";
+      status.textContent = "Yêu cầu đã được gửi. Tiny Pea sẽ liên hệ bạn sớm nhé! 💗";
     } catch (error) {
-      status.textContent = "Chưa gửi được thông tin. Bạn vui lòng thử lại hoặc nhắn Tiny Pea qua Facebook nhé.";
-      console.error("Tiny Pea contact form error:", error);
+      status.textContent = "Chưa gửi được thông tin. Vui lòng thử lại hoặc nhắn Tiny Pea qua Facebook.";
+      console.error("Tiny Pea automation error:", error);
     } finally {
       button.disabled = false;
       button.textContent = "Gửi thông tin";
     }
   }
-
-  /* =========================
-     8. MENU MOBILE
-  ========================= */
 
   function toggleMenu() {
     document.getElementById("mainNav").classList.toggle("open");
