@@ -1826,7 +1826,7 @@
     const status = document.getElementById("contactFormStatus");
     const button = document.getElementById("contactSubmitButton");
     const phone = document.getElementById("contactPhone").value.trim();
-    if (!/^0\\d{9}$/.test(phone)) {
+    if (!/^0\d{9}$/.test(phone)) {
       status.textContent = "Vui lòng nhập số điện thoại đủ 10 chữ số, bắt đầu bằng 0.";
       document.getElementById("contactPhone").focus();
       return;
