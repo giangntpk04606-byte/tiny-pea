@@ -1628,7 +1628,7 @@
   }
 
   function renderFeatured() {
-    const featured = products.filter(product => product.featured).slice(0, 3);
+    const featured = products.filter(product => product.featured).slice(0, 4);
     document.getElementById("featuredGrid").innerHTML = featured.map(productCard).join("");
   }
 
