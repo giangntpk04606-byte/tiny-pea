@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -627,6 +628,67 @@
       flex-wrap: wrap;
     }
 
+
+    /* CUSTOMER CONTACT FORM */
+    .contact-form-wrap {
+      max-width: 760px;
+      margin: 35px auto 0;
+      padding: 30px;
+      background: rgba(255,255,255,.88);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+      text-align: left;
+    }
+    .contact-form-wrap h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 27px;
+      text-align: center;
+      margin-bottom: 7px;
+    }
+    .contact-form-intro {
+      text-align: center;
+      font-size: 13px;
+      color: var(--text);
+      margin-bottom: 22px;
+    }
+    .contact-form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .contact-field { display: flex; flex-direction: column; gap: 7px; }
+    .contact-field.full { grid-column: 1 / -1; }
+    .contact-field label { font-size: 13px; font-weight: 700; }
+    .contact-field input,
+    .contact-field select,
+    .contact-field textarea {
+      width: 100%;
+      border: 1px solid #E9D2DC;
+      border-radius: 11px;
+      padding: 12px 14px;
+      background: #FFFAFC;
+      color: var(--dark);
+      outline: none;
+    }
+    .contact-field input:focus,
+    .contact-field select:focus,
+    .contact-field textarea:focus { border-color: #C77F9D; box-shadow: 0 0 0 3px rgba(199,127,157,.13); }
+    .contact-field textarea { min-height: 105px; resize: vertical; }
+    .phone-input-group { display: flex; gap: 8px; }
+    .phone-prefix {
+      display: flex; align-items: center; justify-content: center;
+      min-width: 76px; padding: 0 12px; border: 1px solid #E9D2DC;
+      border-radius: 11px; background: #F7E6ED; font-weight: 800;
+    }
+    .phone-input-group input { min-width: 0; }
+    .field-help { color: #967B87; font-size: 11px; }
+    .contact-consent { display: flex; gap: 9px; align-items: flex-start; font-size: 11px; color: var(--text); margin-top: 17px; }
+    .contact-consent input { margin-top: 4px; accent-color: #B77D96; }
+    .contact-submit { width: 100%; margin-top: 18px; }
+    .form-status { text-align: center; font-size: 13px; font-weight: 700; margin-top: 12px; min-height: 22px; color: #805A6C; }
+    .contact-privacy { font-size: 10px !important; margin: 12px 0 0 !important; color: #967B87 !important; }
+
     /* FOOTER */
     footer {
       background: #59434D;
@@ -1046,7 +1108,14 @@
       .brand img { width: 40px; height: 40px; }
       .brand { min-width: auto; }
     }
-  </style>
+  
+    @media (max-width: 600px) {
+      .contact-form-wrap { padding: 20px 16px; }
+      .contact-form-grid { grid-template-columns: 1fr; }
+      .contact-field.full { grid-column: auto; }
+      .contact-form-wrap h3 { font-size: 23px; }
+    }
+</style>
 </head>
 
 <body>
@@ -1310,15 +1379,68 @@
     </div>
   </section>
 
-  <!-- CONTACT -->
+  <!-- CONTACT / CUSTOMER INFORMATION -->
   <section class="section contact-section" id="contact">
     <div class="container">
-      <span style="font-size:11px;font-weight:800;letter-spacing:2px;color:#A65E7E;">LET'S CONNECT</span>
-      <h2>Cùng Tiny Pea tạo nên phong cách của bạn!</h2>
-      <p>Đừng ngần ngại nhắn tin nếu bạn cần tư vấn về sản phẩm, size hoặc cách phối đồ.</p>
-      <div class="contact-buttons">
-        <a class="btn btn-primary" href="https://www.facebook.com/tinypea.233" target="_blank" rel="noopener">Facebook Tiny Pea</a>
-        <a class="btn btn-light" href="https://www.instagram.com/tinypea.2303/" target="_blank" rel="noopener">Instagram Tiny Pea</a>
+      <span style="font-size:11px;font-weight:800;letter-spacing:2px;color:#A65E7E;">TINY PEA LUÔN SẴN SÀNG HỖ TRỢ</span>
+      <h2>Đừng ngần ngại, Tiny Pea luôn sẵn sàng hỗ trợ bạn!</h2>
+      <p>Để lại thông tin, chúng mình sẽ liên hệ tư vấn về sản phẩm, size hoặc cách phối đồ.</p>
+
+      <div class="contact-form-wrap">
+        <h3>Để lại thông tin tư vấn</h3>
+        <p class="contact-form-intro">Điền thông tin bên dưới để Tiny Pea có thể hỗ trợ bạn tốt hơn nhé 💗</p>
+        <form id="tinyPeaContactForm" onsubmit="submitContactForm(event)">
+          <div class="contact-form-grid">
+            <div class="contact-field">
+              <label for="contactFullName">Họ và tên *</label>
+              <input id="contactFullName" name="name" type="text" autocomplete="name" placeholder="Nhập họ và tên" required maxlength="100">
+            </div>
+            <div class="contact-field">
+              <label for="contactEmail">Địa chỉ email *</label>
+              <input id="contactEmail" name="email" type="email" autocomplete="email" placeholder="example@email.com" required maxlength="150">
+            </div>
+            <div class="contact-field full">
+              <label for="contactPhone">Số điện thoại *</label>
+              <div class="phone-input-group">
+                <span class="phone-prefix" aria-label="Mã quốc gia Việt Nam">🇻🇳 +84</span>
+                <input id="contactPhone" name="phone_domestic" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="0912345678" pattern="0[0-9]{9}" minlength="10" maxlength="10" required aria-describedby="contactPhoneHelp">
+              </div>
+              <input id="contactPhoneInternational" name="phone_international" type="hidden">
+              <small class="field-help" id="contactPhoneHelp">Nhập đủ 10 chữ số theo dạng 0xxxxxxxxx. Khi gửi, hệ thống chuyển thành +84 và bỏ số 0 đầu.</small>
+            </div>
+            <div class="contact-field">
+              <label for="contactTopic">Bạn cần tư vấn về</label>
+              <select id="contactTopic" name="topic">
+                <option value="Tư vấn sản phẩm">Tư vấn sản phẩm</option>
+                <option value="Tư vấn size">Tư vấn size</option>
+                <option value="Giá và tình trạng hàng">Giá và tình trạng hàng</option>
+                <option value="Cách đặt hàng">Cách đặt hàng</option>
+                <option value="Phối đồ">Gợi ý phối đồ</option>
+                <option value="Khác">Nội dung khác</option>
+              </select>
+            </div>
+            <div class="contact-field">
+              <label for="contactProduct">Tên sản phẩm (nếu có)</label>
+              <input id="contactProduct" name="product" type="text" placeholder="Tên mẫu bạn quan tâm" maxlength="150">
+            </div>
+            <div class="contact-field full">
+              <label for="contactMessage">Lời nhắn của bạn</label>
+              <textarea id="contactMessage" name="message" placeholder="Bạn muốn Tiny Pea hỗ trợ điều gì?" maxlength="1000"></textarea>
+            </div>
+          </div>
+          <label class="contact-consent">
+            <input type="checkbox" name="consent" value="Đồng ý được liên hệ tư vấn" required>
+            <span>Mình đồng ý để Tiny Pea sử dụng thông tin trên nhằm liên hệ và tư vấn theo yêu cầu. *</span>
+          </label>
+          <button class="btn btn-primary contact-submit" id="contactSubmitButton" type="submit">Gửi thông tin</button>
+          <div class="form-status" id="contactFormStatus" role="status" aria-live="polite"></div>
+          <p class="contact-privacy">Thông tin chỉ nên được sử dụng để phản hồi yêu cầu tư vấn của bạn.</p>
+        </form>
+      </div>
+
+      <div class="contact-buttons" style="margin-top:25px;">
+        <a class="btn btn-primary" href="https://www.facebook.com/tinypea.233" target="_blank" rel="noopener">Nhắn tin Facebook</a>
+        <a class="btn btn-light" href="https://www.instagram.com/tinypea.2303/" target="_blank" rel="noopener">Nhắn tin Instagram</a>
       </div>
     </div>
   </section>
@@ -1408,16 +1530,14 @@
 <div class="chat-window" id="chatWindow">
   <div class="chat-header">
     <div>
-      <strong>🌷 Tiny Pea Assistant</strong>
-      <small>Trợ lý hỗ trợ khách hàng</small>
+      <strong>🌷 Tiny Pea AI</strong>
+      <small>Trợ lý tư vấn thời trang</small>
     </div>
     <button onclick="toggleChat()">×</button>
   </div>
 
   <div class="chat-messages" id="chatMessages">
-    <div class="chat-message bot">Xin chào! 💗 Tiny Pea có thể giúp gì cho bạn hôm nay?
-
-Bạn có thể hỏi mình về sản phẩm, giá, size hoặc cách đặt hàng nhé!</div>
+    <div class="chat-message bot">Xin chào nàng! 💗 Mình là Tiny Pea AI. Bạn có thể hỏi về sản phẩm, phối đồ, size, cách đặt hàng hoặc bất cứ điều gì cần hỗ trợ nhé!</div>
   </div>
 
   <div class="chat-quick">
@@ -1427,7 +1547,7 @@ Bạn có thể hỏi mình về sản phẩm, giá, size hoặc cách đặt h�
   </div>
 
   <div class="chat-input-row">
-    <input id="chatInput" type="text" placeholder="Nhập tin nhắn..." onkeydown="if(event.key==='Enter')sendChat()">
+    <input id="chatInput" type="text" placeholder="Hỏi Tiny Pea AI..." aria-label="Nhập câu hỏi cho Tiny Pea AI" onkeydown="if(event.key==='Enter')sendChat()">
     <button onclick="sendChat()">➤</button>
   </div>
 </div>
@@ -1549,6 +1669,16 @@ Bạn có thể hỏi mình về sản phẩm, giá, size hoặc cách đặt h�
   ];
 
   const facebookURL = "https://www.facebook.com/tinypea.233";
+
+  /*
+    CẤU HÌNH DỊCH VỤ:
+    - Form: tạo form tại Formspree, sau đó thay URL bên dưới bằng endpoint thật.
+    - AI: đặt endpoint của backend/Cloudflare Worker ở đây.
+    Không đặt API key AI trong file HTML công khai.
+  */
+  const TINY_PEA_FORM_ENDPOINT = "https://formspree.io/f/REPLACE_WITH_FORM_ID";
+  const TINY_PEA_AI_ENDPOINT = "YOUR_SECURE_AI_BACKEND_URL";
+  const chatHistory = [];
 
   /* =========================
      2. BANNER TỰ ĐỘNG
@@ -1890,55 +2020,147 @@ Bạn có thể hỏi mình về sản phẩm, giá, size hoặc cách đặt h�
     sendChat();
   }
 
+  // Phản hồi dự phòng khi chưa kết nối AI backend.
+  // Khi đã cài endpoint AI, chatbot sẽ gửi câu hỏi tới mô hình AI thực.
   function getBotReply(message) {
     const text = message.toLowerCase();
 
     if (text.includes("giá") || text.includes("bao nhiêu") || text.includes("giá tiền")) {
-      return "Hiện tại giá sản phẩm cần được xác nhận theo từng mẫu. Bạn hãy gửi tên sản phẩm qua Facebook để Tiny Pea tư vấn giá chính xác nhé! 💗";
+      return "Giá có thể khác nhau theo từng mẫu. Bạn gửi tên hoặc ảnh sản phẩm qua Facebook để Tiny Pea xác nhận giá chính xác nhé! 💗";
     }
-
     if (text.includes("còn hàng") || text.includes("tồn kho") || text.includes("còn không")) {
-      return "Tình trạng hàng có thể thay đổi theo từng mẫu, size và màu sắc. Bạn gửi tên sản phẩm và size muốn chọn để shop kiểm tra giúp nhé!";
+      return "Tình trạng hàng thay đổi theo mẫu, size và màu sắc. Bạn gửi tên sản phẩm cùng size muốn chọn để shop kiểm tra nhé!";
     }
-
     if (text.includes("size") || text.includes("kích cỡ") || text.includes("cân nặng")) {
-      return "Tiny Pea hiện có các lựa chọn size S, M, L và XL trên website. Để chọn chính xác, bạn hãy nhắn chiều cao, cân nặng và số đo cho shop nhé! 🌷";
+      return "Bạn cho mình biết chiều cao, cân nặng và số đo nếu có nhé. Tiny Pea sẽ hỗ trợ bạn tham khảo size; shop sẽ xác nhận trước khi đặt hàng. 🌷";
     }
-
     if (text.includes("đặt hàng") || text.includes("mua hàng") || text.includes("đặt mua")) {
-      return "Bạn hãy chọn sản phẩm, chọn size và màu sắc, thêm vào giỏ hàng rồi nhấn 'Gửi đơn hàng qua Facebook'. Shop sẽ hỗ trợ xác nhận đơn nhé!";
+      return "Bạn chọn sản phẩm, size và màu sắc rồi thêm vào giỏ hàng. Sau đó gửi yêu cầu qua Facebook để shop xác nhận giá và tình trạng hàng nhé!";
     }
-
     if (text.includes("giao hàng") || text.includes("ship") || text.includes("vận chuyển")) {
-      return "Bạn vui lòng nhắn tin cho Tiny Pea để được tư vấn phí giao hàng và thời gian nhận hàng theo khu vực nhé!";
+      return "Phí và thời gian giao hàng phụ thuộc địa chỉ nhận. Bạn nhắn Tiny Pea để shop kiểm tra thông tin giao hàng cụ thể nhé!";
     }
-
     if (text.includes("đổi trả") || text.includes("đổi hàng") || text.includes("trả hàng")) {
-      return "Bạn hãy liên hệ shop trước khi đặt hàng để xác nhận chính sách đổi trả và điều kiện áp dụng nhé!";
+      return "Bạn vui lòng liên hệ shop để xác nhận chính sách đổi trả hiện hành và điều kiện áp dụng trước khi đặt hàng nhé.";
     }
-
-    if (text.includes("xin chào") || text.includes("hello") || text.includes("chào")) {
-      return "Xin chào bạn! 💗 Rất vui được đồng hành cùng bạn. Bạn đang muốn tìm hiểu về sản phẩm, giá, size hay cách đặt hàng?";
+    if (text.includes("chào") || text.includes("hello")) {
+      return "Xin chào nàng! 💗 Bạn muốn tìm hiểu sản phẩm, phối đồ, size hay cách đặt hàng hôm nay?";
     }
-
+    if (text.includes("phối") || text.includes("mặc gì") || text.includes("đi học") || text.includes("đi chơi")) {
+      return "Tiny Pea gợi ý bạn chọn áo kiểu hoặc áo thun phối cùng chân váy/quần jean để có outfit trẻ trung, dễ ứng dụng. Bạn cho mình biết dịp mặc và phong cách yêu thích để gợi ý sát hơn nhé!";
+    }
     if (text.includes("sản phẩm") || text.includes("mẫu") || text.includes("quần áo")) {
-      return "Tiny Pea có nhiều mẫu set đồ nữ trẻ trung, nữ tính và năng động. Bạn có thể xem toàn bộ bộ sưu tập tại mục Sản phẩm trên website nhé!";
+      return "Tiny Pea có các mẫu áo, chân váy và set đồ nữ theo phong cách trẻ trung, năng động, dễ ứng dụng. Bạn xem mục Sản phẩm trên website hoặc gửi tên mẫu để shop tư vấn nhé!";
     }
-
-    return "Tiny Pea đã nhận được câu hỏi của bạn! Để được hỗ trợ chính xác hơn về sản phẩm và đơn hàng, bạn có thể nhắn tin trực tiếp qua Facebook nhé. 💌";
+    return "Mình đã nhận được câu hỏi của bạn 💗 Hiện chatbot chưa kết nối AI trực tuyến nên chưa thể xử lý câu hỏi này tự do. Bạn có thể nhắn Tiny Pea qua Facebook để được hỗ trợ trực tiếp.";
   }
 
-  function sendChat() {
+  async function requestTinyPeaAI(message) {
+    if (!TINY_PEA_AI_ENDPOINT || TINY_PEA_AI_ENDPOINT === "YOUR_SECURE_AI_BACKEND_URL") {
+      return getBotReply(message);
+    }
+
+    const response = await fetch(TINY_PEA_AI_ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        message,
+        history: chatHistory.slice(-10),
+        shop: {
+          name: "Tiny Pea",
+          style: "Thời trang nữ trẻ trung, năng động, dễ ứng dụng",
+          categories: ["Áo", "Chân váy", "Set đồ"],
+          ordering: "Khách đặt hàng và xác nhận giá/tồn kho qua Facebook hoặc Instagram",
+          facebook: facebookURL,
+          instagram: "https://www.instagram.com/tinypea.2303/",
+          products: products.map(({id, name, category, description}) => ({id, name, category, description}))
+        }
+      })
+    });
+
+    if (!response.ok) throw new Error("AI backend returned " + response.status);
+    const data = await response.json();
+    const reply = data.reply || data.answer || data.output_text;
+    if (!reply || typeof reply !== "string") throw new Error("AI response has no reply text");
+    return reply;
+  }
+
+  async function sendChat() {
     const input = document.getElementById("chatInput");
+    const sendButton = document.querySelector(".chat-input-row button");
     const message = input.value.trim();
     if (!message) return;
 
     addChatMessage(message, "user");
+    chatHistory.push({ role: "user", content: message });
     input.value = "";
+    input.disabled = true;
+    sendButton.disabled = true;
+    sendButton.textContent = "…";
 
-    setTimeout(() => {
-      addChatMessage(getBotReply(message), "bot");
-    }, 400);
+    const loading = document.createElement("div");
+    loading.className = "chat-message bot";
+    loading.textContent = "Tiny Pea đang soạn câu trả lời…";
+    loading.id = "chatTyping";
+    document.getElementById("chatMessages").appendChild(loading);
+
+    try {
+      const reply = await requestTinyPeaAI(message);
+      loading.remove();
+      addChatMessage(reply, "bot");
+      chatHistory.push({ role: "assistant", content: reply });
+    } catch (error) {
+      loading.remove();
+      addChatMessage("Xin lỗi nàng, kết nối trợ lý AI đang gặp sự cố. Bạn thử lại sau hoặc nhắn Tiny Pea qua Facebook nhé 💌", "bot");
+      console.error("Tiny Pea AI error:", error);
+    } finally {
+      input.disabled = false;
+      sendButton.disabled = false;
+      sendButton.textContent = "➤";
+      input.focus();
+    }
+  }
+
+  async function submitContactForm(event) {
+    event.preventDefault();
+    const form = document.getElementById("tinyPeaContactForm");
+    const status = document.getElementById("contactFormStatus");
+    const button = document.getElementById("contactSubmitButton");
+    const phone = document.getElementById("contactPhone").value.trim();
+
+    if (!/^0\d{9}$/.test(phone)) {
+      status.textContent = "Vui lòng nhập số điện thoại Việt Nam đủ 10 chữ số, bắt đầu bằng 0.";
+      document.getElementById("contactPhone").focus();
+      return;
+    }
+
+    document.getElementById("contactPhoneInternational").value = "+84" + phone.slice(1);
+
+    if (TINY_PEA_FORM_ENDPOINT.includes("REPLACE_WITH_FORM_ID")) {
+      status.textContent = "Biểu mẫu đã hoàn thiện giao diện. Cần kết nối Formspree để nhận thông tin gửi về cửa hàng.";
+      return;
+    }
+
+    button.disabled = true;
+    button.textContent = "Đang gửi…";
+    status.textContent = "";
+
+    try {
+      const response = await fetch(TINY_PEA_FORM_ENDPOINT, {
+        method: "POST",
+        body: new FormData(form),
+        headers: { "Accept": "application/json" }
+      });
+      if (!response.ok) throw new Error("Form endpoint returned " + response.status);
+      form.reset();
+      status.textContent = "Tiny Pea đã nhận được thông tin của bạn. Chúng mình sẽ liên hệ sớm nhé! 💗";
+    } catch (error) {
+      status.textContent = "Chưa gửi được thông tin. Bạn vui lòng thử lại hoặc nhắn Tiny Pea qua Facebook nhé.";
+      console.error("Tiny Pea contact form error:", error);
+    } finally {
+      button.disabled = false;
+      button.textContent = "Gửi thông tin";
+    }
   }
 
   /* =========================
