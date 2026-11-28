@@ -320,7 +320,7 @@ function guiEmailKhuyenMaiTheoLich() {
         const attempt = record.attempts + 1;
         try {
           const message = body +
-            "\\n\\n---\\nTiny Pea gửi email này vì nàng đã đồng ý nhận thông tin ưu đãi. " +
+            "\n\n---\nTiny Pea gửi email này vì nàng đã đồng ý nhận thông tin ưu đãi. " +
             "Nếu không muốn nhận email khuyến mãi trong tương lai, nàng có thể trả lời email này với nội dung TỪ CHỐI.";
           GmailApp.sendEmail(email, subject, message, { name: CONFIG.BRAND });
           logSheet.appendRow([campaignId, email, "Đã gửi", attempt, new Date(), ""]);
