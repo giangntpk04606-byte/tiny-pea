@@ -1,5 +1,5 @@
 const CONFIG = {
-  SHOP_EMAIL: "THAY_BANG_EMAIL_CUA_SHOP",
+  SHOP_EMAIL: "",
   SPREADSHEET_ID: "",
   BRAND: "Tiny Pea",
   MAX_BEHAVIOR_SCORE: 60
@@ -110,7 +110,8 @@ function sendCustomerEmail(d) {
 }
 
 function sendShopEmail(d) {
-  if (!CONFIG.SHOP_EMAIL || CONFIG.SHOP_EMAIL.indexOf("THAY_BANG") === 0) return;
+  const shopEmail = PropertiesService.getScriptProperties().getProperty("SHOP_EMAIL");
+  if (!shopEmail) return;
   const subject = "[Tiny Pea] Lead mới - " + d.category + " (" + d.total + "/100)";
   const body = [
     "Có khách hàng mới gửi biểu mẫu trên website Tiny Pea.",
@@ -124,7 +125,7 @@ function sendShopEmail(d) {
     "Đồng ý nhận email tiếp thị: " + (d.marketingConsent ? "Có" : "Không"),
     "", "Lưu ý: Các hành vi mạng xã hội, livestream, ghé cửa hàng, giữ hàng và ý định mua cần được shop xác minh/ghi nhận riêng; không tự động cộng điểm từ biểu mẫu."
   ].join("\n");
-  GmailApp.sendEmail(CONFIG.SHOP_EMAIL, subject, body, { name: CONFIG.BRAND });
+  GmailApp.sendEmail(shopEmail, subject, body, { name: CONFIG.BRAND });
 }
 
 function clean(value, max) {
