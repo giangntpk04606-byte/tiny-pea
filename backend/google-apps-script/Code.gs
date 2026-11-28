@@ -207,3 +207,189 @@ function chuyenSangTiengViet() {
 
   Logger.log("Đã chuyển tên trang tính và tiêu đề sang tiếng Việt: " + ss.getUrl());
 }
+
+
+/* =========================================================
+ * EMAIL KHUYẾN MÃI THEO LỊCH
+ * Cài đặt bằng cách chạy kichHoatTuDongEmailKhuyenMai() một lần.
+ * ========================================================= */
+
+const MARKETING_SHEET = "Chiến dịch khuyến mãi";
+const MARKETING_LOG_SHEET = "Lịch sử gửi email";
+const MARKETING_MAX_ATTEMPTS = 3;
+
+/**
+ * Tạo bảng chiến dịch, bảng nhật ký và kích hoạt bộ kiểm tra lịch.
+ * Chạy thủ công một lần trong Apps Script, sau khi cấp quyền.
+ */
+function kichHoatTuDongEmailKhuyenMai() {
+  const props = PropertiesService.getScriptProperties();
+  const spreadsheetId = CONFIG.SPREADSHEET_ID || props.getProperty("SPREADSHEET_ID");
+  if (!spreadsheetId) throw new Error("Chưa có bảng dữ liệu. Hãy chạy setupTinyPea() trước.");
+
+  const ss = SpreadsheetApp.openById(spreadsheetId);
+  let campaignSheet = ss.getSheetByName(MARKETING_SHEET);
+  if (!campaignSheet) campaignSheet = ss.insertSheet(MARKETING_SHEET);
+  if (campaignSheet.getLastRow() === 0) {
+    campaignSheet.appendRow([
+      "Mã chiến dịch", "Trạng thái", "Thời gian gửi", "Tiêu đề email",
+      "Nội dung email", "Số khách đủ điều kiện", "Số email đã gửi",
+      "Số email lỗi", "Cập nhật gần nhất"
+    ]);
+  }
+
+  let logSheet = ss.getSheetByName(MARKETING_LOG_SHEET);
+  if (!logSheet) logSheet = ss.insertSheet(MARKETING_LOG_SHEET);
+  if (logSheet.getLastRow() === 0) {
+    logSheet.appendRow([
+      "Mã chiến dịch", "Email khách hàng", "Trạng thái",
+      "Số lần thử", "Thời gian gửi gần nhất", "Thông tin lỗi"
+    ]);
+  }
+
+  [campaignSheet, logSheet].forEach(sh => {
+    sh.setFrozenRows(1);
+    sh.getRange(1, 1, 1, sh.getLastColumn()).setFontWeight("bold");
+    sh.autoResizeColumns(1, sh.getLastColumn());
+  });
+
+  // Tránh tạo nhiều trigger giống nhau khi người dùng chạy lại hàm.
+  const triggers = ScriptApp.getProjectTriggers();
+  const exists = triggers.some(t => t.getHandlerFunction() === "guiEmailKhuyenMaiTheoLich");
+  if (!exists) {
+    ScriptApp.newTrigger("guiEmailKhuyenMaiTheoLich")
+      .timeBased()
+      .everyMinutes(15)
+      .create();
+  }
+
+  Logger.log("Đã kích hoạt kiểm tra lịch gửi email mỗi 15 phút. Bảng dữ liệu: " + ss.getUrl());
+}
+
+/**
+ * Trigger chạy định kỳ, chỉ xử lý chiến dịch đã đến giờ và đang được lên lịch.
+ */
+function guiEmailKhuyenMaiTheoLich() {
+  const lock = LockService.getScriptLock();
+  if (!lock.tryLock(20000)) return;
+
+  try {
+    const props = PropertiesService.getScriptProperties();
+    const spreadsheetId = CONFIG.SPREADSHEET_ID || props.getProperty("SPREADSHEET_ID");
+    if (!spreadsheetId) throw new Error("Không tìm thấy SPREADSHEET_ID.");
+
+    const ss = SpreadsheetApp.openById(spreadsheetId);
+    const campaignSheet = ss.getSheetByName(MARKETING_SHEET);
+    const logSheet = ss.getSheetByName(MARKETING_LOG_SHEET);
+    const leadsSheet = ss.getSheetByName("Khách hàng");
+    if (!campaignSheet || !logSheet || !leadsSheet) {
+      throw new Error("Thiếu bảng chiến dịch, lịch sử gửi hoặc khách hàng. Hãy chạy kichHoatTuDongEmailKhuyenMai().");
+    }
+
+    const campaignRows = campaignSheet.getDataRange().getValues();
+    const now = new Date();
+    for (let i = 1; i < campaignRows.length; i++) {
+      const row = campaignRows[i];
+      const campaignId = clean(row[0], 80);
+      const status = clean(row[1], 40);
+      const sendAt = row[2] instanceof Date ? row[2] : new Date(row[2]);
+      const subject = clean(row[3], 200);
+      const body = String(row[4] == null ? "" : row[4]).trim();
+
+      if (!campaignId || !subject || !body || isNaN(sendAt.getTime()) || sendAt > now) continue;
+      if (status !== "Đã lên lịch" && status !== "Đang gửi") continue;
+
+      campaignSheet.getRange(i + 1, 2).setValue("Đang gửi");
+      campaignSheet.getRange(i + 1, 9).setValue(new Date());
+
+      const recipients = getLatestMarketingOptIns_(leadsSheet);
+      const history = getCampaignEmailHistory_(logSheet, campaignId);
+      const remainingQuota = MailApp.getRemainingDailyQuota();
+      let quotaReached = remainingQuota <= 0;
+      let newlySent = 0;
+      let newlyFailed = 0;
+
+      for (const email of recipients) {
+        const record = history[email] || { sent: false, attempts: 0 };
+        if (record.sent || record.attempts >= MARKETING_MAX_ATTEMPTS) continue;
+        if (MailApp.getRemainingDailyQuota() <= 0) {
+          quotaReached = true;
+          break;
+        }
+
+        const attempt = record.attempts + 1;
+        try {
+          const message = body +
+            "\\n\\n---\\nTiny Pea gửi email này vì nàng đã đồng ý nhận thông tin ưu đãi. " +
+            "Nếu không muốn nhận email khuyến mãi trong tương lai, nàng có thể trả lời email này với nội dung TỪ CHỐI.";
+          GmailApp.sendEmail(email, subject, message, { name: CONFIG.BRAND });
+          logSheet.appendRow([campaignId, email, "Đã gửi", attempt, new Date(), ""]);
+          history[email] = { sent: true, attempts: attempt };
+          newlySent++;
+        } catch (err) {
+          const errorMessage = clean(err && err.message ? err.message : String(err), 500);
+          logSheet.appendRow([campaignId, email, "Lỗi", attempt, new Date(), errorMessage]);
+          history[email] = { sent: false, attempts: attempt };
+          newlyFailed++;
+        }
+      }
+
+      let sentCount = 0;
+      let failedCount = 0;
+      let pendingCount = 0;
+      recipients.forEach(email => {
+        const rec = history[email] || { sent: false, attempts: 0 };
+        if (rec.sent) sentCount++;
+        else if (rec.attempts >= MARKETING_MAX_ATTEMPTS) failedCount++;
+        else pendingCount++;
+      });
+
+      campaignSheet.getRange(i + 1, 6, 1, 4).setValues([[
+        recipients.length, sentCount, failedCount, new Date()
+      ]]);
+
+      if (pendingCount > 0 || quotaReached) {
+        campaignSheet.getRange(i + 1, 2).setValue("Đã lên lịch");
+      } else if (failedCount > 0) {
+        campaignSheet.getRange(i + 1, 2).setValue("Gửi một phần");
+      } else {
+        campaignSheet.getRange(i + 1, 2).setValue("Đã gửi");
+      }
+    }
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+/**
+ * Chỉ lấy email hợp lệ và có lựa chọn tiếp thị mới nhất là "Có".
+ * Nếu một email xuất hiện nhiều lần, chỉ giữ một địa chỉ.
+ */
+function getLatestMarketingOptIns_(leadsSheet) {
+  const rows = leadsSheet.getDataRange().getValues();
+  const latest = {};
+  for (let i = 1; i < rows.length; i++) {
+    const email = clean(rows[i][3], 150).toLowerCase();
+    if (!email || !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) continue;
+    latest[email] = clean(rows[i][20], 10) === "Có";
+  }
+  return Object.keys(latest).filter(email => latest[email]);
+}
+
+/**
+ * Đọc lịch sử gửi của chiến dịch; chỉ trạng thái "Đã gửi" được xem là hoàn tất.
+ * Các lần lỗi được đếm để giới hạn tối đa 3 lần thử mỗi địa chỉ.
+ */
+function getCampaignEmailHistory_(logSheet, campaignId) {
+  const rows = logSheet.getDataRange().getValues();
+  const history = {};
+  for (let i = 1; i < rows.length; i++) {
+    if (clean(rows[i][0], 80) !== campaignId) continue;
+    const email = clean(rows[i][1], 150).toLowerCase();
+    if (!email) continue;
+    if (!history[email]) history[email] = { sent: false, attempts: 0 };
+    history[email].attempts = Math.max(history[email].attempts, Number(rows[i][3]) || 0);
+    if (clean(rows[i][2], 30) === "Đã gửi") history[email].sent = true;
+  }
+  return history;
+}
