@@ -39,8 +39,8 @@
     a { text-decoration: none; color: inherit; }
 
     .container {
-      width: min(1160px, 92%);
-      margin: auto;
+      width: min(94%, 1600px);
+      margin-inline: auto;
     }
 
     .section { padding: 76px 0; }
@@ -922,6 +922,15 @@
     }
 
     /* RESPONSIVE */
+    /* MÀN HÌNH RỘNG: tận dụng thêm không gian, giữ tỷ lệ cân đối */
+    @media (min-width: 1500px) {
+      .section { padding: clamp(76px, 5vw, 100px) 0; }
+      .slide { height: clamp(460px, 34vw, 600px); }
+      .product-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .product-image { height: clamp(340px, 24vw, 420px); }
+      .story-grid { gap: clamp(55px, 5vw, 90px); }
+    }
+
     @media (max-width: 850px) {
       nav {
         display: none;
