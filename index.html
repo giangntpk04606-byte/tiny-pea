@@ -1267,7 +1267,7 @@
             <div class="contact-field"><label for="contactEmail">Địa chỉ email *</label><input id="contactEmail" name="email" type="email" autocomplete="email" placeholder="example@email.com" required maxlength="150"></div>
             <div class="contact-field full">
               <label for="contactPhone">Số điện thoại *</label>
-              <div class="phone-input-group"><span class="phone-prefix" aria-label="Mã quốc gia Việt Nam">🇻🇳 +84</span><input id="contactPhone" name="phone_domestic" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="0912345678" pattern="0[0-9]{9}" minlength="10" maxlength="10" required aria-describedby="contactPhoneHelp"></div>
+              <div class="phone-input-group"><span class="phone-prefix" aria-label="Mã quốc gia Việt Nam">🇻🇳 +84</span><input id="contactPhone" name="phone_domestic" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="0912345678" maxlength="20" required aria-describedby="contactPhoneHelp"></div>
               <input id="contactPhoneInternational" name="phone_international" type="hidden"><small class="field-help" id="contactPhoneHelp">Nhập đủ 10 chữ số theo dạng 0xxxxxxxxx.</small>
             </div>
             <div class="contact-field"><label for="contactGender">Giới tính</label><select id="contactGender" name="gender"><option value="">Không muốn cung cấp</option><option value="Nữ">Nữ</option><option value="Nam - mua làm quà">Nam (mua làm quà)</option><option value="Khác">Khác</option></select></div>
@@ -1825,12 +1825,16 @@
     const form = document.getElementById("tinyPeaContactForm");
     const status = document.getElementById("contactFormStatus");
     const button = document.getElementById("contactSubmitButton");
-    const phone = document.getElementById("contactPhone").value.trim();
-    if (!/^0\d{9}$/.test(phone)) {
-      status.textContent = "Vui lòng nhập số điện thoại đủ 10 chữ số, bắt đầu bằng 0.";
-      document.getElementById("contactPhone").focus();
+    const phoneInput = document.getElementById("contactPhone");
+    // Chuẩn hóa số: bỏ dấu cách, dấu gạch, ngoặc; hỗ trợ cả 0xxxxxxxxx và +84xxxxxxxxx.
+    let phone = phoneInput.value.replace(/\D/g, "");
+    if (phone.startsWith("84") && phone.length === 11) phone = "0" + phone.slice(2);
+    if (!/^0[0-9]{9}$/.test(phone)) {
+      status.textContent = "Số điện thoại chưa hợp lệ. Vui lòng nhập đủ 10 chữ số, bắt đầu bằng 0 (ví dụ: 0912345678).";
+      phoneInput.focus();
       return;
     }
+    phoneInput.value = phone;
     if (TINY_PEA_AUTOMATION_ENDPOINT.includes("PASTE_GOOGLE_APPS_SCRIPT")) {
       status.textContent = "Website đang chờ kết nối Google Apps Script. Hãy làm theo README trong repository.";
       return;
